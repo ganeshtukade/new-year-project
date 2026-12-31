@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Surprise for Shraddha 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe0ed, #ffc1dc, #fff0f6);
+    color: #96385f;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: min(92%, 600px);
+    min-height: 100vh;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 0;
+}
+
+.card {
+    width: 100%;
+    background: rgba(255,255,255,.78);
+    backdrop-filter: blur(12px);
+    border: 2px solid white;
+    border-radius: 30px;
+    padding: 35px 24px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(191,72,119,.18);
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.emoji {
+    font-size: 65px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(40px, 10vw, 58px);
+    color: #e34d91;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 23px;
+    color: #d84d88;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 17px;
+    color: #92506b;
+}
+
+.small {
+    font-size: 12px;
+    color: #b36c89;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: #ec5b9c;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 7px;
+    box-shadow: 0 5px 15px rgba(226,70,139,.22);
+    transition: .2s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    background: #d83d83;
+}
+
+.secondary {
+    background: #ffb2d0;
+    color: #92365c;
+}
+
+.music-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 5;
+    padding: 10px 15px;
+    font-size: 12px;
+}
+
+.proposal-buttons {
+    margin-top: 22px;
+    min-height: 60px;
+}
+
+#noBtn {
+    background: #b9a2ae;
+    color: white;
+}
+
+.message {
+    font-weight: 600;
+    color: #d84d88;
+    min-height: 30px;
+}
+
+.hidden {
+    display: none;
+}
+
+.footer {
+    font-size: 11px;
+    margin-top: 25px;
+    opacity: .7;
+}
+
+.glow {
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #ffb4d2; }
+    to { text-shadow: 0 0 20px #ec5b9c; }
+}
+
+</style>
+</head>
+
+<body>
+
+<button class="music-btn" onclick="toggleMusic()" id="musicBtn">
+🎵 Play Music
+</button>
+
+<div class="container">
+
+<!-- WELCOME -->
+<section class="card" id="welcome">
+
+<div class="emoji">🎀💗</div>
+
+<h1>Hey Shraddha!</h1>
+
+<h2>Happy New Year 2027 ✨</h2>
+
+<p>
+I have made something special for you.<br>
+But before you continue...
+</p>
+
+<p class="message">
+Promise you won't laugh at me? 😂
+</p>
+
+<button onclick="showPage('page2')">
+Okay, let's see 🙈
+</button>
+
+<p class="footer">Made with lots of love and a little madness ❤️</p>
+
+</section>
+
+
+<!-- FUNNY PAGE -->
+<section class="card hidden" id="page2">
+
+<div class="emoji">😜💕</div>
+
+<h1>Shraddhaaa!</h1>
+
+<h2>One important question...</h2>
+
+<p>
+Do you know how irritating you are?
+</p>
+
+<p class="message">
+But unfortunately, I still like you! 😂
+</p>
+
+<button onclick="showPage('page3')">
+Tell me more 😂
+</button>
+
+</section>
+
+
+<!-- ROMANTIC PAGE -->
+<section class="card hidden" id="page3">
+
+<div class="emoji">🥹🌷</div>
+
+<h1>A little truth...</h1>
+
+<p>
+Some people enter our lives and make ordinary
+days feel special.
+</p>
+
+<p>
+You are one of those people, Shraddha. ❤️
+</p>
+
+<p>
+Your smile, your talks, your craziness...
+I genuinely love having you in my life.
+</p>
+
+<button onclick="showPage('page4')">
+There's one more thing... 💌
+</button>
+
+</section>
+
+
+<!-- TEASING PAGE -->
+<section class="card hidden" id="page4">
+
+<div class="emoji">🤭💝</div>
+
+<h1>Wait a minute!</h1>
+
+<h2>Before the big question...</h2>
+
+<p>
+You have officially been selected for the
+position of:
+</p>
+
+<h2>My Favourite Irritating Person 😂</h2>
+
+<p>
+Salary: Unlimited care ❤️<br>
+Benefits: Random teasing and endless smiles.
+</p>
+
+<button onclick="showPage('proposal')">
+Accept the position? 🙈
+</button>
+
+</section>
+
+
+<!-- PROPOSAL -->
+<section class="card hidden" id="proposal">
+
+<div class="emoji">💗🌹</div>
+
+<h1 class="glow">Shraddha...</h1>
+
+<h2>Will you be mine? 🥹❤️</h2>
+
+<p>
+I don't need a perfect year.
+I just want more beautiful memories,
+more laughter and more moments with you.
+</p>
+
+<p>
+So, what do you say? 🙈
+</p>
+
+<div class="proposal-buttons">
+
+<button onclick="sayYes()">
+YES! 💖
+</button>
+
+<button id="noBtn" onclick="sayNo()">
+NO 🙄
+</button>
+
+</div>
+
+<p class="message" id="noMessage"></p>
+
+</section>
+
+
+<!-- YES PAGE -->
+<section class="card hidden" id="success">
+
+<div class="emoji">🥹💖🎉</div>
+
+<h1 class="glow">YAYYYYY!</h1>
+
+<h2>You said YES, Shraddha! 😭❤️</h2>
+
+<p>
+Okay, now you have officially made my New Year
+a thousand times more beautiful!
+</p>
+
+<p>
+Here's to more smiles, silly fights, random
+conversations and unforgettable memories.
+</p>
+
+<h1>Happy New Year 2027! 🎆</h1>
+
+<p>
+You are special. Never forget that. 💗
+</p>
+
+<button onclick="celebrate()">
+One more celebration! 🎉
+</button>
+
+<p class="footer">
+Forever your favourite troublemaker 😂❤️
+</p>
+
+</section>
+
+</div>
+
+<script>
+
+// PAGE NAVIGATION
+function showPage(pageId) {
+    document.querySelectorAll('.card').forEach(card => {
+        card.classList.add('hidden');
+    });
+
+    document.getElementById(pageId).classList.remove('hidden');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// PLAYFUL NO BUTTON
+let noCount = 0;
+
+const noMessages = [
+    "Are you sure, Shraddha? Think again! 😂",
+    "Wrong button madam! Try the pink one! 😭",
+    "I'll wait... I have unlimited patience! 🤭",
+    "Seriously? You're making me work hard! 😂",
+    "Okay okay, no pressure. But I'm still smiling! 💗"
+];
+
+function sayNo() {
+    noCount++;
+
+    const message = document.getElementById('noMessage');
+
+    message.textContent =
+        noMessages[(noCount - 1) % noMessages.length];
+
+    const noBtn = document.getElementById('noBtn');
+
+    noBtn.textContent =
+        noCount >= 3 ? "Still NO? 😂" : "NO 🙄";
+}
+
+// YES BUTTON
+function sayYes() {
+    showPage('success');
+    celebrate();
+}
+
+// HEART ANIMATION
+function createHeart() {
+    const heart = document.createElement('div');
+
+    heart.className = 'heart';
+
+    const hearts = ['💗', '💕', '💖', '🌸', '✨', '❤️'];
+
+    heart.textContent =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+    heart.style.animationDuration = (4 + Math.random() * 5) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 500);
+
+// CELEBRATION
+function celebrate() {
+    for (let i = 0; i < 45; i++) {
+        setTimeout(createHeart, i * 60);
+    }
+}
+
+// ORIGINAL ROMANTIC BACKGROUND MUSIC
+// Synthesized locally using the browser's audio engine.
+
+let audioContext;
+let musicPlaying = false;
+let musicTimer;
+let noteIndex = 0;
+
+const melody = [
+    [261.63, 329.63, 392.00],
+    [293.66, 349.23, 440.00],
+    [329.63, 392.00, 493.88],
+    [293.66, 349.23, 440.00],
+    [261.63, 329.63, 392.00],
+    [220.00, 261.63, 329.63],
+    [246.94, 293.66, 369.99],
+    [261.63, 329.63, 392.00]
+];
+
+function playChord() {
+    if (!musicPlaying) return;
+
+    const chord = melody[noteIndex % melody.length];
+
+    chord.forEach((frequency, index) => {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = 'sine';
+        oscillator.frequency.value = frequency;
+
+        gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+            0.035 / (index + 1),
+            audioContext.currentTime + 0.2
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            audioContext.currentTime + 1.6
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 1.7);
+    });
+
+    noteIndex++;
+}
+
+async function toggleMusic() {
+    const button = document.getElementById('musicBtn');
+
+    if (!audioContext) {
+        audioContext = new (
+            window.AudioContext || window.webkitAudioContext
+        )();
+    }
+
+    if (audioContext.state === 'suspended') {
+        await audioContext.resume();
+    }
+
+    if (musicPlaying) {
+        musicPlaying = false;
+        clearInterval(musicTimer);
+        button.textContent = '🎵 Play Music';
+    } else {
+        musicPlaying = true;
+        playChord();
+        musicTimer = setInterval(playChord, 1600);
+        button.textContent = '⏸ Pause Music';
+    }
+}
+
+</script>
+
+</body>
+</html>
