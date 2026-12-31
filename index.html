@@ -4,9 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A New Year Surprise ❤️</title>
+<title>A Surprise for Shraddha 💗</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -16,161 +16,239 @@
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #ffb6d5, #ff70a6, #ffc1dc);
     min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffb6d5, #ff78ad, #ffc6df);
     display: flex;
     justify-content: center;
     align-items: center;
-    text-align: center;
     overflow-x: hidden;
-    color: #7a1745;
     padding: 20px;
+    color: #8b2452;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
 }
 
 .page {
     display: none;
-    width: 100%;
-    max-width: 650px;
-    padding: 35px 25px;
-    background: rgba(255,255,255,0.88);
-    border-radius: 25px;
-    box-shadow: 0 10px 35px rgba(150, 20, 80, 0.2);
-    animation: appear 0.7s ease;
+    text-align: center;
+    padding: 45px 30px;
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 30px;
+    background: rgba(255,255,255,0.35);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 15px 45px rgba(120,20,65,0.18);
+    animation: showPage 0.7s ease;
 }
 
 .page.active {
     display: block;
 }
 
+@keyframes showPage {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
 h1 {
     font-family: 'Dancing Script', cursive;
-    font-size: 48px;
+    font-size: 55px;
+    color: #c2185b;
     margin-bottom: 20px;
 }
 
 p {
-    font-size: 17px;
-    line-height: 1.8;
+    font-size: 16px;
+    line-height: 1.9;
     margin: 15px 0;
 }
 
+.emoji {
+    font-size: 48px;
+    margin: 15px;
+}
+
 button {
-    border: none;
     padding: 13px 28px;
     margin: 12px 7px;
+    border: none;
     border-radius: 30px;
-    background: #ff4f91;
+    background: linear-gradient(135deg, #ff4f91, #e91e63);
     color: white;
-    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
     font-weight: 600;
     cursor: pointer;
+    box-shadow: 0 5px 15px rgba(200,30,90,0.2);
     transition: 0.3s;
 }
 
 button:hover {
-    transform: scale(1.08);
-    background: #e52d75;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(200,30,90,0.3);
 }
 
-.yes {
-    background: #ff247e;
-    font-size: 19px;
+.yes-btn {
+    background: linear-gradient(135deg, #ff2d83, #d50060);
+    font-size: 18px;
+    padding: 15px 38px;
 }
 
-.no {
-    background: #777;
+.no-btn {
+    background: linear-gradient(135deg, #777, #555);
+}
+
+.music-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+    font-size: 13px;
+    padding: 10px 16px;
+}
+
+#noMessage {
+    font-weight: 600;
+    color: #c2185b;
+    min-height: 30px;
 }
 
 .heart {
     position: fixed;
     bottom: -30px;
-    font-size: 22px;
-    animation: floatUp 6s linear infinite;
+    z-index: 1;
     pointer-events: none;
-    z-index: 5;
+    animation: floatHeart linear forwards;
 }
 
-@keyframes floatUp {
-    to {
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
         transform: translateY(-110vh) rotate(360deg);
         opacity: 0;
     }
 }
 
-@keyframes appear {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+.celebration {
+    font-size: 55px;
+    animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+    to {
+        transform: translateY(-12px) scale(1.1);
+    }
 }
 
 @media(max-width: 500px) {
-    h1 { font-size: 38px; }
-    p { font-size: 15px; }
+    h1 {
+        font-size: 42px;
+    }
+
+    .page {
+        padding: 35px 20px;
+    }
+
+    p {
+        font-size: 14px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<section class="page active" id="page1">
-    <h1>Hey Shraddha! 💗</h1>
-    <p>Before this year ends, I have a little surprise for you...</p>
-    <p>Are you ready for it? 🙈</p>
-    <button onclick="nextPage(2)">Let's Go! ✨</button>
-</section>
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+🎵 Play Music
+</button>
 
-<section class="page" id="page2">
-    <h1>Happy New Year 2027! 🎉</h1>
-    <p>Another year has arrived, and I'm glad you're part of my life.</p>
-    <p>May your year be filled with happiness, laughter and beautiful memories. 💕</p>
-    <button onclick="nextPage(3)">Continue ❤️</button>
-</section>
+<div class="container">
 
-<section class="page" id="page3">
-    <h1>One Small Truth 😂</h1>
-    <p>You're funny, sometimes dramatic, occasionally irritating...</p>
-    <p>But somehow, you make ordinary days special! 😜</p>
-    <p>Don't let this compliment go to your head. 😂</p>
-    <button onclick="nextPage(4)">Next 🙈</button>
-</section>
+    <!-- PAGE 1: WELCOME -->
+    <section class="page active" id="page1">
+        <div class="emoji">💗✨</div>
+        <h1>Hey Shraddha!</h1>
+        <p>Before this year ends, I have something special for you.</p>
+        <p>It's a little surprise made with lots of love and a little madness! 😂</p>
+        <button onclick="nextPage(2)">Let's Begin ❤️</button>
+    </section>
 
-<section class="page" id="page4">
-    <h1>Something From My Heart 💗</h1>
-    <p>Some people enter our lives and make everything a little brighter.</p>
-    <p>You're one of those people, Shraddha.</p>
-    <p>I'm grateful for every smile, every conversation and every memory.</p>
-    <button onclick="nextPage(5)">One Last Thing... 💌</button>
-</section>
+    <!-- PAGE 2: FUNNY -->
+    <section class="page" id="page2">
+        <div class="emoji">😂💕</div>
+        <h1>My Favourite Irritating Person</h1>
+        <p>You are sometimes sweet, sometimes dramatic and sometimes extremely irritating!</p>
+        <p>But honestly, life would be boring without your nonsense. 🤭</p>
+        <p>Don't become too proud after reading this! 😂</p>
+        <button onclick="nextPage(3)">Next Surprise 💗</button>
+    </section>
 
-<section class="page" id="page5">
-    <h1>Okay, Don't Laugh! 🙈</h1>
-    <p>I have been thinking about something...</p>
-    <p>And today, I finally gathered the courage to ask you.</p>
-    <p>So here goes nothing! ❤️</p>
-    <button onclick="nextPage(6)">Tell Me! 💖</button>
-</section>
+    <!-- PAGE 3: ROMANTIC -->
+    <section class="page" id="page3">
+        <div class="emoji">🥰</div>
+        <h1>A Little From My Heart</h1>
+        <p>Some people come into our lives and slowly become very special.</p>
+        <p>Your smile, your talks and even your silly little moments make my days better.</p>
+        <p>I'm genuinely happy that I got to know you, Shraddha. ❤️</p>
+        <button onclick="nextPage(4)">Keep Going 💌</button>
+    </section>
 
-<section class="page" id="page6">
-    <h1>Shraddha... 💗</h1>
-    <p style="font-size:21px;font-weight:600;">
-        Will you be mine? ❤️
-    </p>
-    <p>I'd love to make more beautiful memories with you.</p>
+    <!-- PAGE 4: TEASING -->
+    <section class="page" id="page4">
+        <div class="emoji">🙈💞</div>
+        <h1>Okay, One More Thing!</h1>
+        <p>I don't know how you manage to be this cute and irritating at the same time.</p>
+        <p>Sometimes I want to argue with you, and sometimes I just want to keep talking to you.</p>
+        <p>What a dangerous combination! 😂</p>
+        <button onclick="nextPage(5)">Something Important 💖</button>
+    </section>
 
-    <button class="yes" onclick="sayYes()">YES! 💖</button>
-    <button class="no" id="noBtn" onclick="sayNo()">NO 🙈</button>
+    <!-- PAGE 5: PROPOSAL -->
+    <section class="page" id="page5">
+        <div class="emoji">💗🌹</div>
+        <h1>Shraddha...</h1>
+        <p>There is something I've wanted to ask you.</p>
+        <p style="font-size:22px;font-weight:600;">
+            Will you be mine? ❤️
+        </p>
+        <p>I'd love to create more beautiful memories with you.</p>
 
-    <p id="noMessage"></p>
-</section>
+        <button class="yes-btn" onclick="sayYes()">YES! 💖</button>
+        <button class="no-btn" id="noBtn" onclick="sayNo()">NO 🙈</button>
 
-<section class="page" id="page7">
-    <h1>YAYYYYY! 😍🎉</h1>
-    <p style="font-size:25px;">You just made my New Year magical! 💗</p>
-    <p>Here's to more smiles, silly conversations, unforgettable memories and beautiful moments together.</p>
-    <p>Happy New Year, Shraddha! ❤️</p>
-    <h1>Forever your favourite troublemaker 😂❤️</h1>
-    <p>With lots of love! 💌</p>
-</section>
+        <p id="noMessage"></p>
+    </section>
+
+    <!-- PAGE 6: CELEBRATION -->
+    <section class="page" id="page6">
+        <div class="celebration">🎉🥳💗</div>
+        <h1>YAYYYYY!</h1>
+        <p style="font-size:22px;font-weight:600;">
+            You made my New Year special! 😍
+        </p>
+        <p>Here's to more smiles, silly conversations, unforgettable memories and beautiful moments together.</p>
+        <p>May 2027 bring us lots of happiness. ❤️</p>
+        <div class="emoji">💐💕✨</div>
+        <h1>Forever your favourite troublemaker 😂❤️</h1>
+        <p>Happy New Year, Shraddha! 💌</p>
+    </section>
+
+</div>
 
 <script>
 let noCount = 0;
@@ -212,29 +290,95 @@ function sayNo() {
 }
 
 function sayYes() {
-    nextPage(7);
+    nextPage(6);
     celebrate();
-}
-
-function celebrate() {
-    for (let i = 0; i < 45; i++) {
-        setTimeout(createHeart, i * 100);
-    }
 }
 
 function createHeart() {
     const heart = document.createElement('div');
+
     heart.className = 'heart';
-    heart.textContent = ['💗', '💕', '❤️', '✨', '💖'][Math.floor(Math.random() * 5)];
+    heart.textContent = ['💗', '💕', '❤️', '💖', '✨'][
+        Math.floor(Math.random() * 5)
+    ];
+
     heart.style.left = Math.random() * 100 + 'vw';
-    heart.style.animationDuration = (3 + Math.random() * 4) + 's';
+    heart.style.fontSize = (15 + Math.random() * 22) + 'px';
+    heart.style.animationDuration = (4 + Math.random() * 4) + 's';
 
     document.body.appendChild(heart);
 
-    setTimeout(() => heart.remove(), 7000);
+    setTimeout(() => heart.remove(), 8000);
 }
 
-setInterval(createHeart, 900);
+setInterval(createHeart, 650);
+
+function celebrate() {
+    for (let i = 0; i < 60; i++) {
+        setTimeout(createHeart, i * 80);
+    }
+}
+
+/* Romantic background music using Web Audio API */
+let audioContext = null;
+let musicPlaying = false;
+let musicTimer = null;
+let noteIndex = 0;
+
+const melody = [
+    261.63, 329.63, 392.00, 329.63,
+    293.66, 349.23, 440.00, 349.23,
+    261.63, 329.63, 392.00, 523.25,
+    440.00, 392.00, 329.63, 293.66
+];
+
+function playNote() {
+    if (!musicPlaying || !audioContext) return;
+
+    const frequency = melody[noteIndex % melody.length];
+    noteIndex++;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = 'sine';
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.07, audioContext.currentTime + 0.1);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.7);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.75);
+}
+
+async function toggleMusic() {
+    const button = document.getElementById('musicBtn');
+
+    if (!audioContext) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+            button.textContent = "Music unavailable";
+            return;
+        }
+        audioContext = new AudioContextClass();
+    }
+
+    if (musicPlaying) {
+        musicPlaying = false;
+        clearInterval(musicTimer);
+        button.textContent = "🎵 Play Music";
+    } else {
+        await audioContext.resume();
+        musicPlaying = true;
+        playNote();
+        musicTimer = setInterval(playNote, 550);
+        button.textContent = "⏸ Pause Music";
+    }
+}
 </script>
 
 </body>
